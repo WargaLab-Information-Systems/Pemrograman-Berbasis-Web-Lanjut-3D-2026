@@ -173,7 +173,7 @@
                             </td>
 
                             <td class="border border-gray-300 p-3">
-                                {!! $buku->judul !!}
+                                {{ $buku->judul }}
                             </td>
 
                             <td class="border border-gray-300 p-3">
@@ -210,7 +210,7 @@
                                     </a>
 
                                     <!-- HAPUS -->
-                                    <form action="{{ route('petugas.buku.destroy', $buku->id) }}"
+                                    <form action="{{ route('buku.destroy', $buku) }}"
                                           method="POST"
                                           onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
 

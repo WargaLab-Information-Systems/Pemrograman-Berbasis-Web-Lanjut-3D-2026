@@ -174,7 +174,7 @@
 
                             {{-- JUDUL --}}
                             <td style="padding: 12px; border: 1px solid #e2e8f0; text-align: left;">
-                                {!! $buku->judul !!}
+                                {{ $buku->judul }}
                             </td>
 
                             {{-- PENULIS --}}
@@ -215,7 +215,7 @@
                                     </a>
 
                                     {{-- HAPUS --}}
-                                    <form action="{{ route('admin.buku.destroy', $buku->id) }}"
+                                    <form action="{{ route('buku.destroy', $buku) }}"
                                           method="POST"
                                           onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
 

@@ -46,14 +46,14 @@ Route::get('/buku-cari', [BukuController::class, 'cari'])
     ->middleware('auth')
     ->name('buku.cari');
 
-Route::get('/buku/{buku}/hapus', function (Request $request, Buku $buku) {
-    if ($request->user()->hasRole('petugas')) {
-        return app(PetugasBukuController::class)->destroy((string) $buku->id);
-    }
+// Route::get('/buku/{buku}/hapus', function (Request $request, Buku $buku) {
+//     if ($request->user()->hasRole('petugas')) {
+//         return app(PetugasBukuController::class)->destroy((string) $buku->id);
+//     }
 
-    return app(AdminBukuController::class)->destroy((string) $buku->id);
-    })->middleware(['auth', 'role:admin|petugas', 'permission:books.manage'])
-    ->name('buku.hapus');
+//     return app(AdminBukuController::class)->destroy((string) $buku->id);
+//     })->middleware(['auth', 'role:admin|petugas', 'permission:books.manage'])
+//     ->name('buku.hapus');
 
 Route::get('/peminjaman/{id}', [PeminjamanController::class, 'show'])
     ->middleware('auth')
@@ -259,6 +259,10 @@ Route::middleware(['auth', 'role:admin|petugas|siswa'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->middleware('permission:profile.update-own')
         ->name('profile.destroy');
+
+    Route::delete('/buku/{buku}', [BukuController::class, 'destroy'])
+    ->name('buku.destroy');
+
 });
 
 require __DIR__.'/auth.php';

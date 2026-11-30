@@ -46,10 +46,21 @@ class BukuController extends Controller
         return view('buku.show', compact('dataBuku'));
     }
 
+    // public function cari(Request $request): JsonResponse
+    // {
+    //     $judul = $request->query('judul');
+    //     $bukus = DB::select("SELECT * FROM bukus WHERE judul = '$judul'");
+
+    //     return response()->json($bukus);
+    // }
+
     public function cari(Request $request): JsonResponse
     {
         $judul = $request->query('judul');
-        $bukus = DB::select("SELECT * FROM bukus WHERE judul = '$judul'");
+        $bukus = DB::select(
+            'SELECT * FROM bukus WHERE judul = ?',
+            [$judul],
+        );
 
         return response()->json($bukus);
     }
