@@ -46,14 +46,14 @@ Route::get('/buku-cari', [BukuController::class, 'cari'])
     ->middleware('auth')
     ->name('buku.cari');
 
-Route::get('/buku/{buku}/hapus', function (Request $request, Buku $buku) {
-    if ($request->user()->hasRole('petugas')) {
-        return app(PetugasBukuController::class)->destroy((string) $buku->id);
-    }
+// Route::get('/buku/{buku}/hapus', function (Request $request, Buku $buku) {
+//     if ($request->user()->hasRole('petugas')) {
+//         return app(PetugasBukuController::class)->destroy((string) $buku->id);
+//     }
 
-    return app(AdminBukuController::class)->destroy((string) $buku->id);
-    })->middleware(['auth', 'role:admin|petugas', 'permission:books.manage'])
-    ->name('buku.hapus');
+//     return app(AdminBukuController::class)->destroy((string) $buku->id);
+//     })->middleware(['auth', 'role:admin|petugas', 'permission:books.manage'])
+//     ->name('buku.hapus');
 
 Route::get('/peminjaman/{id}', [PeminjamanController::class, 'show'])
     ->middleware('auth')
@@ -91,7 +91,7 @@ Route::middleware(['auth', 'role:admin'])
                 ->name('buku.destroy');
         });
 
-        Route::middleware('permission:users.manage')->group(function () {
+        Route::middleware('can:kelola-buku')->group(function () {
 
             Route::get('/users', [UserController::class, 'index'])
                 ->name('users.index');
@@ -156,7 +156,7 @@ Route::middleware(['auth', 'role:petugas'])
             ->middleware('permission:books.view')
             ->name('buku.index');
 
-        Route::middleware('permission:books.manage')->group(function () {
+        Route::middleware('can:kelola-buku')->group(function () {
 
             Route::get('/buku/create', [PetugasBukuController::class, 'create'])
                 ->name('buku.create');
@@ -259,6 +259,14 @@ Route::middleware(['auth', 'role:admin|petugas|siswa'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->middleware('permission:profile.update-own')
         ->name('profile.destroy');
+
+    Route::delete('/buku/{buku}', [BukuController::class, 'destroy'])
+    ->name('buku.destroy');
+
 });
+
+// Route::get('/uji-error', function () {
+//     throw new \RuntimeException('Pengujian APP_DEBUG=false');
+// });
 
 require __DIR__.'/auth.php';
