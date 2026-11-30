@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
@@ -99,12 +100,26 @@ class RolePermissionSeeder extends Seeder
             'profile.update-own',
         ]);
 
+        // $adminUser = User::updateOrCreate(
+        //     ['email' => env('ADMIN_EMAIL', 'admin@perpustakaan.test')],
+        //     [
+        //         'name' => 'Administrator',
+        //         'password' => Hash::make(env('ADMIN_PASSWORD', 'password')),
+        //     ],
+        // );
+
+        $adminPassword = env('ADMIN_PASSWORD');
+
+        if (blank($adminPassword)) {
+            throw new RuntimeException('ADMIN_PASSWORD harus diatur pada file .env.');
+        }
+
         $adminUser = User::updateOrCreate(
             ['email' => env('ADMIN_EMAIL', 'admin@perpustakaan.test')],
             [
                 'name' => 'Administrator',
-                'password' => Hash::make(env('ADMIN_PASSWORD', 'password')),
-            ],
+                'password' => Hash::make($adminPassword),
+            ]
         );
 
         $adminUser->assignRole($admin);

@@ -265,4 +265,8 @@ Route::middleware(['auth', 'role:admin|petugas|siswa'])->group(function () {
 
 });
 
+// Route::get('/uji-error', function () {
+//     throw new \RuntimeException('Pengujian APP_DEBUG=false');
+// });
+
 require __DIR__.'/auth.php';
