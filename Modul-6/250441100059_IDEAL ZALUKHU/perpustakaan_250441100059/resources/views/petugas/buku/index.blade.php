@@ -139,10 +139,12 @@
                 Daftar Buku
             </h3>
 
+            @can('kelola-buku')
             <a href="{{ route('petugas.buku.index', ['tambah' => 1]) }}"
                class="admin-add-button">
                 + Tambah Buku
             </a>
+            @endcan
 
         </div>
 
@@ -204,12 +206,15 @@
                                     @endcan
 
                                     <!-- EDIT -->
+                                     @can('kelola-buku')
                                     <a href="{{ route('petugas.buku.index', ['edit' => $buku->id]) }}"
                                        style="display: inline-block; padding: 8px 12px; background-color: #eab308; color: white; border-radius: 6px; text-decoration: none; font-weight: 600;">
                                         Edit
                                     </a>
+                                    @endcan
 
                                     <!-- HAPUS -->
+                                     @can('kelola-buku')
                                     <form action="{{ route('buku.destroy', $buku) }}"
                                           method="POST"
                                           onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
@@ -223,6 +228,7 @@
                                         </button>
 
                                     </form>
+                                    @endcan
 
                                 </div>
 

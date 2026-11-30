@@ -91,7 +91,7 @@ Route::middleware(['auth', 'role:admin'])
                 ->name('buku.destroy');
         });
 
-        Route::middleware('permission:users.manage')->group(function () {
+        Route::middleware('can:kelola-buku')->group(function () {
 
             Route::get('/users', [UserController::class, 'index'])
                 ->name('users.index');
@@ -156,7 +156,7 @@ Route::middleware(['auth', 'role:petugas'])
             ->middleware('permission:books.view')
             ->name('buku.index');
 
-        Route::middleware('permission:books.manage')->group(function () {
+        Route::middleware('can:kelola-buku')->group(function () {
 
             Route::get('/buku/create', [PetugasBukuController::class, 'create'])
                 ->name('buku.create');
