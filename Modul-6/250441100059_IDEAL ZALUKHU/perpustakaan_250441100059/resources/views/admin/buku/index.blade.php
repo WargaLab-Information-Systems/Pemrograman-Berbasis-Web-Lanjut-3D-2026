@@ -138,10 +138,12 @@
             </h2>
 
             {{-- TOMBOL TAMBAH BUKU --}}
+            @can('kelola-buku')
             <a href="{{ route('admin.buku.index', ['tambah' => 1]) }}"
                class="admin-add-button">
                 + Tambah Buku
             </a>
+            @endcan
 
         </div>
 
@@ -174,7 +176,7 @@
 
                             {{-- JUDUL --}}
                             <td style="padding: 12px; border: 1px solid #e2e8f0; text-align: left;">
-                                {!! $buku->judul !!}
+                                {{ $buku->judul }}
                             </td>
 
                             {{-- PENULIS --}}
@@ -209,13 +211,16 @@
                                     @endcan
 
                                     {{-- EDIT --}}
+                                    @can('kelola-buku')
                                     <a href="{{ route('admin.buku.index', ['edit' => $buku->id]) }}"
                                        style="padding: 8px 12px; background: #eab308; color: white; border-radius: 6px; text-decoration: none; font-weight: 600;">
                                         Edit
                                     </a>
+                                    @endcan
 
                                     {{-- HAPUS --}}
-                                    <form action="{{ route('admin.buku.destroy', $buku->id) }}"
+                                    @can('kelola-buku')
+                                    <form action="{{ route('buku.destroy', $buku) }}"
                                           method="POST"
                                           onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
 
@@ -228,6 +233,7 @@
                                         </button>
 
                                     </form>
+                                    @endcan
 
                                 </div>
 

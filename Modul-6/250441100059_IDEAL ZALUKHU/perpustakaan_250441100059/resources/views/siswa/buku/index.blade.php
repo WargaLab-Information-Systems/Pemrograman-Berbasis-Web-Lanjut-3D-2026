@@ -46,7 +46,7 @@
                                 </td>
 
                                 <td class="border p-3">
-                                    {!! $buku->judul !!}
+                                    {{ $buku->judul }}
                                 </td>
 
                                 <td class="border p-3">

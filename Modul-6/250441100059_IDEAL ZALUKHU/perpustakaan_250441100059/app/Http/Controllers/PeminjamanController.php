@@ -6,6 +6,7 @@ use App\Models\Buku;
 use App\Models\Peminjaman;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class PeminjamanController extends Controller
@@ -65,10 +66,20 @@ class PeminjamanController extends Controller
         return view('siswa.peminjaman.index', compact('dashboardRoute', 'peminjamans'));
     }
 
+    // public function show(string $id): View
+    // {
+    //     $peminjaman = Peminjaman::findOrFail($id);
+
+    //     return view('siswa.peminjaman.show', compact('peminjaman'));
+    // }
+
     public function show(string $id): View
     {
         $peminjaman = Peminjaman::findOrFail($id);
 
+        Gate::authorize('view', $peminjaman);
+
         return view('siswa.peminjaman.show', compact('peminjaman'));
     }
+
 }
